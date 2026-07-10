@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Happy Birthday — A Constellation of Us</title>
+  <!-- Google Fonts for Modern Typography & Handwritten Notes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Reenie+Beanie&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Ambient Particle Background Canvas -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- Audio Controls Header (Floating top right) -->
+  <header id="top-controls" class="hidden">
+    <div class="audio-widget">
+      <button id="toggle-audio-btn" aria-label="Toggle Starlight Melody" class="glass-pill-btn">
+        <span class="music-icon">🎵</span>
+        <span class="music-label">Starlight Melody</span>
+        <div class="sound-bars hidden" id="sound-bars">
+          <span></span><span></span><span></span>
+        </div>
+      </button>
+      <input type="file" id="custom-audio-input" accept="audio/*" class="hidden-input" title="Upload your favorite song">
+      <label for="custom-audio-input" class="glass-icon-btn" title="Upload Our Song (MP3)">🎧</label>
+    </div>
+  </header>
+
+  <!-- =======================================================
+       STAGE 0: THE ENVELOPE & ARRIVAL (FIRST IMPRESSION)
+       ======================================================= -->
+  <section id="envelope-screen" class="screen active">
+    <div class="envelope-container" id="landing-garden-container">
+      <div class="glow-orb orb-1"></div>
+      <div class="glow-orb orb-2"></div>
+      
+      <!-- Floating Background Garden Emojis -->
+      <div class="floating-flower f-1">🌹</div>
+      <div class="floating-flower f-2">🌼</div>
+      <div class="floating-flower f-3">🎂</div>
+      <div class="floating-flower f-4">✨</div>
+      <div class="floating-flower f-5">🌹</div>
+      <div class="floating-flower f-6">🌼</div>
+      <div class="floating-flower f-7">💖</div>
+      <div class="floating-flower f-8">🎉</div>
+
+      <!-- Interactive Garden Surprise Badges -->
+      <div class="landing-interactive-bar">
+        <button class="garden-badge-btn" data-flower="rose" id="btn-rose-surprise">
+          <span>🌹</span> Rose Love
+        </button>
+        <button class="garden-badge-btn" data-flower="daisy" id="btn-daisy-surprise">
+          <span>🌼</span> Daisy Sunshine
+        </button>
+        <button class="garden-badge-btn" data-flower="cake" id="btn-cake-surprise">
+          <span>🎂</span> Birthday Joy
+        </button>
+        <button class="garden-badge-btn" data-flower="noodles" id="btn-noodles-surprise">
+          <span>🍜</span> Noodle Connection
+        </button>
+      </div>
+
+      <!-- Interactive Popup Message Box -->
+      <div id="garden-popup-msg" class="garden-popup hidden">
+        <span id="popup-flower-icon">🌹</span>
+        <p id="popup-flower-text">A fresh rose for Miss Emily!</p>
+      </div>
+      
+      <div class="envelope-box" id="envelope-box">
+        <div class="envelope-flap" id="envelope-flap"></div>
+        <div class="envelope-body">
+          <div class="letter-preview">
+            <p class="letter-date" id="current-date-display">July 10, 2026 <span class="creator-tag">• Created by one and only yours Bubba 😉🥰</span></p>
+            <h1 class="letter-salutation">Happy Birthday Miss Emily! 🌹🎂🌼</h1>
+            <p class="letter-teaser">
+              You bring so much joy into my life, kind of like how we both feel about a really good bowl of noodles! You are insanely beautiful, incredibly smart, and make me laugh like no one else. Step inside your custom birthday vault... 💖✨
+            </p>
+            <div class="letter-hint">Tap the wax seal below to unlock our journey</div>
+          </div>
+        </div>
+        <!-- Wax Seal Interaction -->
+        <div class="wax-seal" id="wax-seal" role="button" tabindex="0" aria-label="Tap to open letter">
+          <div class="seal-ring"></div>
+          <span class="seal-icon">🌹✨</span>
+          <span class="seal-text">OPEN</span>
+        </div>
+      </div>
+
+      <div class="envelope-instructions">
+        <p class="pulse-text">💌 Tap the glowing wax seal to begin your birthday experience • Try tapping the flower buttons above or moving your cursor around for surprises! 🌼✨</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================
+       MAIN INTERACTIVE EXPERIENCE (MULTI-CHAPTER MOBILE APP)
+       ======================================================= -->
+  <main id="main-content" class="hidden">
+    
+    <!-- CHAPTER 1: THE BOND & WISH DECK -->
+    <section id="chapter-bond" class="chapter active">
+      <div class="chapter-header">
+        <span class="chapter-tag">Chapter I // The Bond</span>
+        <h2 class="chapter-title">An Unspoken Connection</h2>
+        <div class="divider-line"></div>
+      </div>
+
+      <div class="glass-card main-intro-card">
+        <div class="quote-mark">“</div>
+        <p class="intro-text">
+          Happy Birthday to the girl who knows everything. In a world where everyone is rushing to be understood, having you beside me feels like coming home. You know my mind before I speak, you know the depth of what I feel, and you celebrate every high while holding me steady through the lows.
+        </p>
+        <p class="intro-subtext">
+          Today is all about celebrating your radiant soul, your laughter that lights up the darkest rooms, and the irreplaceable closeness we share.
+        </p>
+      </div>
+
+      <!-- Interactive Wish Deck (Mobile Swipe / Tap Card) -->
+      <div class="wish-deck-section">
+        <h3 class="section-subtitle">🌟 Daily Doses of Wishes for You</h3>
+        <p class="section-hint">Tap or swipe the card to uncover what I wish for your new year:</p>
+        
+        <div class="card-stack-container" id="card-stack">
+          <!-- Cards injected via app.js -->
+        </div>
+        <div class="stack-controls">
+          <button id="prev-wish-btn" class="nav-arrow-btn">← Previous</button>
+          <span id="wish-counter">1 / 5</span>
+          <button id="next-wish-btn" class="nav-arrow-btn">Next Wish →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 2: CONSTELLATION OF US (INTERACTIVE STAR MAP) -->
+    <section id="chapter-stars" class="chapter hidden">
+      <div class="chapter-header">
+        <span class="chapter-tag">Chapter II // Constellation of Us</span>
+        <h2 class="chapter-title">Touch the Stars of Our Memory</h2>
+        <p class="chapter-desc">Every glowing star in this sky represents an unspoken truth about our closeness. Tap each star to connect our constellation.</p>
+      </div>
+
+      <div class="star-map-wrapper">
+        <canvas id="constellation-canvas"></canvas>
+        <div class="star-map-overlay" id="star-hint-overlay">
+          <span>✨ Tap on the glowing stars in the night sky</span>
+        </div>
+      </div>
+
+      <!-- Star Memory Popup Modal (Glassmorphic) -->
+      <div id="star-modal" class="glass-modal hidden">
+        <div class="glass-modal-content">
+          <button id="close-star-modal" class="modal-close-btn">&times;</button>
+          <div class="modal-star-icon">⭐</div>
+          <h4 id="star-modal-title" class="modal-title">Star #1: The Telepathy</h4>
+          <p id="star-modal-text" class="modal-body">When we look at each other across a crowded room and instantly know what the other is thinking without saying a single word.</p>
+          <div class="modal-footer-tag">Our Closeness // Forever Anchored</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 3: POLAROID MEMORY VAULT (3D FLIP CARDS) -->
+    <section id="chapter-gallery" class="chapter hidden">
+      <div class="chapter-header">
+        <span class="chapter-tag">Chapter III // Moments Frozen in Time</span>
+        <h2 class="chapter-title">Our Polaroid Vault</h2>
+        <p class="chapter-desc">Swipe through these memories and tap any photo to flip it over and read the story behind the moment.</p>
+      </div>
+
+      <div class="polaroid-carousel-container">
+        <button id="gallery-prev" class="carousel-nav left-nav">‹</button>
+        
+        <div class="polaroid-track" id="polaroid-track">
+          <!-- Polaroid 1 -->
+          <div class="polaroid-card" data-index="0">
+            <div class="polaroid-inner">
+              <div class="polaroid-front">
+                <div class="polaroid-img-wrapper dual-photo-wrapper">
+                  <img src="pic1.JPG" alt="Chippy the Dog Memory" onerror="this.src='images/pic1.JPG'">
+                  <img src="pic5.JPG" alt="The Gorgeous Girl Behind the Camera" onerror="this.src='images/pic5.JPG'">
+                </div>
+                <div class="polaroid-caption">Where It All Began & Chippy 🐶💕</div>
+                <div class="flip-hint">↻ Tap to flip note</div>
+              </div>
+              <div class="polaroid-back">
+                <div class="back-note-content">
+                  <span class="handwritten-date">Where It All Began // Day One</span>
+                  <p class="handwritten-text">
+                    This is the very first picture you ever sent me—just a sweet photo of your dog Chippy! That cute little dog picture broke the ice and sparked our very first conversations. And as I got to know the amazing girl behind the camera, I was completely blown away by how insanely attractive, gorgeous, and wonderful you are. Right here with Chippy is where our journey started, and falling for your beauty and kind soul has held my heart ever since.
+                  </p>
+                  <span class="handwritten-signature">~ Forever Spellbound, Bubba 😉🥰</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Polaroid 2 -->
+          <div class="polaroid-card" data-index="1">
+            <div class="polaroid-inner">
+              <div class="polaroid-front">
+                <div class="polaroid-img-wrapper">
+                  <img src="pic2.JPG" alt="Rider Boys and Secret Crush" onerror="this.src='images/pic2.JPG'">
+                </div>
+                <div class="polaroid-caption">Helmets, Masks & Your Weakness 🏍️😏</div>
+                <div class="flip-hint">↻ Tap to flip note</div>
+              </div>
+              <div class="polaroid-back">
+                <div class="back-note-content">
+                  <span class="handwritten-date">Confidential // Busted 🤫</span>
+                  <p class="handwritten-text">
+                    Ah yes, let's talk about your little weakness! You mentioned how rider boys wearing helmets and face masks look SO hot to you—to the point you playfully joked, "come degrade me as much as you can for guys who look like this!" Consider your secret obsession officially exposed right here. I'll be sure to remember exactly what gets your engine revving next time! 😏🏍️🖤
+                  </p>
+                  <span class="handwritten-signature">~ Your Personal Rider, Bubba 😏🖤</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Polaroid 3 -->
+          <div class="polaroid-card" data-index="2">
+            <div class="polaroid-inner">
+              <div class="polaroid-front">
+                <div class="polaroid-img-wrapper dual-photo-wrapper">
+                  <img src="pic3.JPG" alt="Annoying & Cute Ear Poking Memory 1" onerror="this.src='images/pic3.JPG'">
+                  <img src="pic4.JPG" alt="Annoying & Cute Ear Poking Memory 2" onerror="this.src='images/pic4.JPG'">
+                </div>
+                <div class="polaroid-caption">Ear Pokes & Camera Roll Secrets 📱🤭</div>
+                <div class="flip-hint">↻ Tap to flip note</div>
+              </div>
+              <div class="polaroid-back">
+                <div class="back-note-content">
+                  <span class="handwritten-date">First Camera Roll Save // Unforgettable 💕</span>
+                  <p class="handwritten-text">
+                    These were the very first and only pictures you ever saved to your camera roll for the first time—simply because you found them so cute and adorable! Looking at these also reminds me of our hilarious goofing-around moments—like when you kept poking my ears just to playfully annoy me, and I pretended to get irritated while secretly loving every second of it. We laughed and talked so much about that. Whether you're saving cute pictures or teasing me until we burst out laughing, being with you is always pure joy.
+                  </p>
+                  <span class="handwritten-signature">~ Always & Forever, Bubba 😉🥰</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Polaroid 4 -->
+          <div class="polaroid-card" data-index="3">
+            <div class="polaroid-inner">
+              <div class="polaroid-front">
+                <div class="polaroid-img-wrapper collage-six-wrapper">
+                  <img src="pic6.JPG" alt="Baddie Snap 1" onerror="this.src='images/pic6.JPG'">
+                  <img src="pic7.JPG" alt="Baddie Snap 2" onerror="this.src='images/pic7.JPG'">
+                  <img src="pic8.JPG" alt="Baddie Snap 3" onerror="this.src='images/pic8.JPG'">
+                  <img src="pic9.JPG" alt="Funny Face Snap 4" onerror="this.src='images/pic9.JPG'">
+                  <img src="pic10.JPG" alt="Cute Face Snap 5" onerror="this.src='images/pic10.JPG'">
+                  <img src="pic11.JPG" alt="Crazy Face Snap 6" onerror="this.src='images/pic11.JPG'">
+                </div>
+                <div class="polaroid-caption">The Ultimate Baddie & Cute Snaps 🔥🤪</div>
+                <div class="flip-hint">↻ Tap to flip note</div>
+              </div>
+              <div class="polaroid-back">
+                <div class="back-note-content">
+                  <span class="handwritten-date">Every Angle // Pure Perfection ✨</span>
+                  <p class="handwritten-text">
+                    Let's talk about how you are the ultimate baddie! You radiate effortless confidence and breathtaking beauty everywhere you go—yet somehow, the way you look and shine right down to every person and moment is so insanely adorable that it completely melts my heart. That is exactly why I am constantly asking you to send me pictures and snaps every single day! It’s not just to admire the baddie that you are, but because I am totally addicted to your pure cuteness and all the crazy, silly, and funny faces you make just for me. Those unscripted, goofy faces are so hilarious and adorable that I find myself looking at them over and over, wanting to see them again and again. You hold the rarest, most magical duality: a fierce baddie who turns heads and the sweetest, most playful girl who brings pure sunshine right to my soul. Every single snap you send is my favorite part of the day, making me fall harder every time.
+                  </p>
+                  <span class="handwritten-signature">~ Addicted To Your Snaps, Bubba 😉🥰</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Polaroid 5 -->
+          <div class="polaroid-card" data-index="4">
+            <div class="polaroid-inner">
+              <div class="polaroid-front">
+                <div class="polaroid-img-wrapper">
+                  <img src="pic12.JPG" class="fit-contain-img" alt="Funny Hat Video Call Memory" onerror="this.src='images/pic12.JPG'">
+                </div>
+                <div class="polaroid-caption">Funny Hats & Video Call Magic 🤠🎩💖</div>
+                <div class="flip-hint">↻ Tap to flip note</div>
+              </div>
+              <div class="polaroid-back">
+                <div class="back-note-content">
+                  <span class="handwritten-date">Treasured Forever // Our Moments 💕</span>
+                  <p class="handwritten-text">
+                    Look at how hilarious and adorable we looked wearing this funny hat! I know you constantly refuse to turn on your video during our calls, but whenever you finally do give in and turn it on, magical moments like this get etched straight into my heart. We always end up capturing such beautiful, genuine pictures together. I wish with all my heart that we get to share endless more video calls and capture a million more of these spontaneous, breathtaking moments across all the years to come. Thank you for being my anchor, my baddie, my favorite smile, and the girl who knows my soul. Here is to our unbreakable bond today, tomorrow, and forever! ✨🥂💖
+                  </p>
+                  <span class="handwritten-signature">~ Yours Forever & Always, Bubba 🤠😉🥰💖♾️</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button id="gallery-next" class="carousel-nav right-nav">›</button>
+      </div>
+      
+      <div class="carousel-dots" id="carousel-dots">
+        <span class="dot active" data-idx="0"></span>
+        <span class="dot" data-idx="1"></span>
+        <span class="dot" data-idx="2"></span>
+        <span class="dot" data-idx="3"></span>
+        <span class="dot" data-idx="4"></span>
+      </div>
+    </section>
+
+    <!-- CHAPTER 4: SECRET SCRATCH-OFF LETTER -->
+    <section id="chapter-letter" class="chapter hidden">
+      <div class="chapter-header">
+        <span class="chapter-tag">Chapter IV // The Heart of the Matter</span>
+        <h2 class="chapter-title">The Secret Gold Foil Letter</h2>
+        <p class="chapter-desc">Use your finger (or mouse) to gently scratch away the golden starlight below and unveil what's written from the deepest depths of my heart.</p>
+      </div>
+
+      <div class="scratch-letter-wrapper">
+        <div class="letter-underneath" id="secret-letter-content">
+          <div class="letter-watermark">💖</div>
+          <h3 class="secret-salutation">Happy Birthday to my favorite person Miss Emily aka bubba ❤️!</h3>
+          <p class="secret-p">
+            You bring so much joy into my life, kind of like the way we both feel about a really good bowl of noodles (we Asians had to include this 😬😅). Every single time I see you, your radiant smile completely lights up my world, and I am in constant awe of your beautiful soul and the genuine, pure heart you put out into everything around you. ✨
+          </p>
+          <p class="secret-p">
+            You're beautiful 😊, incredibly smart 🤯, and you know how to make me laugh like no one else ☺️. I want you to feel safe with me, knowing that no matter what, I will always be here for you 🥺, standing by your side through your highest and your lowest.
+          </p>
+          <p class="secret-p">
+            I promise to keep putting in the time and effort for you forever bubba, because I never want to lose this rare, magnetic connection between us ❤️. Whether we are sharing playful flirty moments, getting into our silly childish moods, or even on the days we fight, we always get pulled right back to each other. There is an undeniable gravity between us that always brings us right back with love and understanding, and just like in your favorite F1 races, you will always hold pole position right here in my heart. 🏎️🏁
+          </p>
+          <p class="secret-p">
+            Some of my absolute favorite memories are our cozy late-night talks where I love making you feel so comfortable that you fall asleep on call with me. Hearing your cute little giggles, those carefree childish jokes, and yes—even your soft little snores over the phone—are genuinely what I cherish and love the most. 😴💕
+          </p>
+          <p class="secret-p">
+            I truly wish I could do more to celebrate with you in person today 🥺, and I hope this brings a smile to your face and shows you how much I care ☺️. Have an amazing day!
+          </p>
+          <div class="secret-signoff">
+            <span>And once again happy birthday to a beautiful lady ❤️ enjoy the day and have fun, let me know when u r back am also there to celebrate with too 😊❤️</span>
+            <span class="signature-font">I love you and miss you soo soo much ❤️🥰 ~ One and only yours, Bubba 😉🥰</span>
+          </div>
+        </div>
+
+        <!-- Gold Scratch Canvas Overlay -->
+        <canvas id="scratch-canvas"></canvas>
+        
+        <div class="scratch-progress-bar hidden" id="scratch-progress-box">
+          <div class="progress-fill" id="scratch-fill"></div>
+        </div>
+      </div>
+
+      <div class="letter-actions">
+        <button id="instant-reveal-btn" class="glass-btn outline-btn">✨ Skip Scratch & Reveal Letter Now</button>
+        <button id="reset-scratch-btn" class="glass-btn outline-btn hidden">↻ Reset Gold Foil</button>
+      </div>
+    </section>
+
+    <!-- CHAPTER 5: HEARTBURST & EMOTIONAL FINALE -->
+    <section id="chapter-finale" class="chapter hidden">
+      <div class="chapter-header">
+        <span class="chapter-tag">Chapter V // The Celebration</span>
+        <h2 class="chapter-title">Send a Heartburst to the Sky</h2>
+        <p class="chapter-desc">Tap the button below to launch a sky full of glowing hearts and birthday wishes just for you.</p>
+      </div>
+
+      <div class="fireworks-interactive-box">
+        <button id="launch-heartburst-btn" class="mega-heart-btn">
+          <span class="btn-glow"></span>
+          <span class="btn-emoji">🎇💖</span>
+          <span class="btn-text">Launch Birthday Heartburst!</span>
+        </button>
+      </div>
+
+      <!-- Emotional Response / Note Section -->
+      <div class="glass-card response-card">
+        <h3 class="response-title">Did You Feel Every Word? 💕</h3>
+        <p class="response-sub">
+          If this made you smile or warmed your heart, leave a little memory note right here—and don't forget to take a screenshot and send it to me since I can't view it right now hehe! 😉📸💕
+        </p>
+        
+        <div class="response-form">
+          <textarea id="friend-note-input" placeholder="Write whatever is in your heart right now..." rows="3"></textarea>
+          <button id="send-reaction-btn" class="glass-btn fill-btn">💌 Save & Launch Heartburst</button>
+        </div>
+        <div id="reaction-success" class="reaction-success-msg hidden">
+          ✨ Your note is saved! Don't forget to take a quick screenshot and send it to me (`Bubba`) so I can see your reaction hehe! Happy Birthday once again my love! 🎉💖📸
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =======================================================
+       MOBILE BOTTOM NAVIGATION BAR
+       ======================================================= -->
+  <nav id="bottom-navbar" class="bottom-navbar hidden">
+    <button class="nav-item active" data-target="chapter-bond">
+      <span class="nav-icon">💫</span>
+      <span class="nav-label">The Bond</span>
+    </button>
+    <button class="nav-item" data-target="chapter-stars">
+      <span class="nav-icon">⭐</span>
+      <span class="nav-label">Star Map</span>
+    </button>
+    <button class="nav-item" data-target="chapter-gallery">
+      <span class="nav-icon">📸</span>
+      <span class="nav-label">Polaroids</span>
+    </button>
+    <button class="nav-item" data-target="chapter-letter">
+      <span class="nav-icon">✉️</span>
+      <span class="nav-label">Letter</span>
+    </button>
+    <button class="nav-item" data-target="chapter-finale">
+      <span class="nav-icon">🎆</span>
+      <span class="nav-label">Celebrate</span>
+    </button>
+  </nav>
+
+  <!-- Interactive Fireworks Canvas (Overlay during chapter 5 / celebrations) -->
+  <canvas id="fireworks-canvas" class="pointer-events-none"></canvas>
+
+  <script src="app.js"></script>
+</body>
+</html>
